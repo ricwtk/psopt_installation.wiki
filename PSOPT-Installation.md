@@ -116,7 +116,7 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
   1. Configure `ADOL-C`
     ``` bash
-    cd ADOL-C-2.6.2.tgz &&
+    cd ADOL-C-2.6.2 &&
     ./configure --enable-sparse --prefix=/path/to/instlroot/adolc
     ```
 
@@ -137,13 +137,139 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
     cd ../
     ```
 
+1. Install `PDFlib-Lite` ** untested **
+
+  1. Download, extract and remove `PDFlib-Lite-7.0.5p3.tar.gz` (latest at writing of this wiki)
+    ``` bash
+    wget http://www.pdflib.com/binaries/PDFlib/705/PDFlib-Lite-7.0.5p3.tar.gz
+    tar xvf PDFlib-Lite-7.0.5p3.tar.gz
+    rm PDFlib-Lite-7.0.5p3.tar.gz
+    ```
+
+  1. Configure `PDFlib-Lite`
+    ``` bash
+    cd PDFlib-Lite-7.0.5p3 &&
+    ./configure --prefix=/path/to/instlroot/PDFlib-Lite
+    ```
+
+  1. Install
+    ``` bash
+    make && make install
+    ```
+
+  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
+    ** Check folders **
+    ``` bash
+    sudo ln -s /path/to/instlroot/PDFlib-Lite/lib64/*.a /usr/lib/ &&
+    sudo ln -s /path/to/instlroot/PDFlib-Lite/lib64/pkgconfig/* /usr/lib/pkgconfig/ &&
+    sudo ln -s /path/to/instlroot/PDFlib-Lite/include/* /usr/include/
+    ```
+
+  1. Change working directory back to `/path/to/instlroot`
+    ``` bash
+    cd ../
+    ```
+
+1. Install `gnuplot` ** not tested **
+
+  1. Download, extract and remove `gnuplot.tar.gz` (not latest but due to compatibility with `PSOPT` codes)
+    ``` bash
+    wget http://sourceforge.net/projects/gnuplot/files/gnuplot/4.2.2/gnuplot-4.2.2.tar.gz/download
+    mv download gnuplot.tar.gz
+    tar xvf gnuplot.tar.gz
+    rm gnuplot.tar.gz
+    ```
+
+  1. Install dependencies
+    ``` bash
+    sudo apt install libx11-dev libxt-dev libgd2-xpm-dev libreadline6-dev
+    ```
+
+  1. Configure `gnuplot-4.2.2`
+    ``` bash
+    cd gnuplot-4.2.2
+    ./configure -with-readline=gnu -without-tutorial --prefix=/path/to/instlroot/gnuplot
+    ```
+
+  1. Install
+    ``` bash
+    make && make install
+    ```
+
+  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
+    ** Check folders **
+    ``` bash
+    sudo ln -s /path/to/instlroot/gnuplot/lib/*.a /usr/lib/ &&
+    sudo ln -s /path/to/instlroot/gnuplot/lib/pkgconfig/* /usr/lib/pkgconfig/ &&
+    sudo ln -s /path/to/instlroot/gnuplot/include/* /usr/include/
+    ```
+
+  1. Change working directory back to `/path/to/instlroot`
+    ``` bash
+    cd ../
+    ```
+
+1. Install `SuiteSparse`
+
+  1. Download and extract `SuiteSparse-4.5.3` (latest at writing of this wiki)
+    ``` bash
+    wget http://faculty.cse.tamu.edu/davis/SuiteSparse/SuiteSparse-4.5.3.tar.gz &&
+    tar xvf SuiteSparse-4.5.3.tar.gz &&
+    rm SuiteSparse-4.5.3.tar.gz
+    ```
+
+  1. Install
+    ``` bash
+    cd SuiteSparse-4.5.3
+    make && make all
+    ```
+
+  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
+
+  1. Change working directory back to `/path/to/instlroot`
+    ``` bash
+    cd ../
+    ```
+
+1. Install `lusol`
+
+  1. Clone or download and unzip `lusol` (latest at writing of this wiki)
+    ``` bash
+    wget https://github.com/nwh/lusol/archive/master.zip &&
+    unzip master.zip &&
+    mv lusol-master lusol &&
+    rm master.zip
+    ```
+    or
+    ``` bash
+    git clone https://github.com/nwh/lusol
+    ```
+
+  1. Install
+    ``` bash
+    cd lusol
+    make && make all
+    ```
+
+  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
+
+  1. Change working directory back to `/path/to/instlroot`
+    ``` bash
+    cd ../
+    ```
+
+1. Update shared library cache ** not tested **
+  ``` bash
+  sudo ldconfig
+  ```
+
 1. Install `PSOPT`
 
   1. Clone or download and unzip `PSOPT`
 
     ``` bash
-    wget https://github.com/PSOPT/psopt/archive/master.zip
-    unzip master.zip psopt
+    wget https://github.com/PSOPT/psopt/archive/master.zip &&
+    unzip master.zip &&
     mv psopt-master psopt
     rm master.zip
     ```
@@ -152,6 +278,21 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
     git clone https://github.com/PSOPT/psopt.git
     ```
 
-  1. `cd psopt`
+  1. Change working directory to `psopt`
+    ``` bash
+    cd psopt
+    ```
 
-1.
+  1. Edit `Makefile` to set installation directory
+
+    1. `psopt/Makefile`
+
+        line `2`: `USERHOME = /path/to/instlroot`
+
+        delete line `9` to `14`
+
+
+  1. Install
+    ``` bash
+    make all
+    ```
