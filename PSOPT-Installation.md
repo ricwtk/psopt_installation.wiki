@@ -1,5 +1,3 @@
-***
-
 **This instruction to install PSOPT is tested on a fresh installation of Xubuntu 16.04.1 64-bits in VirtualBox.**
 
 ***
