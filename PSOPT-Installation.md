@@ -25,8 +25,14 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 1. Install dependencies
 
   ``` bash
-  sudo apt-get -y install g++ gfortran f2c libf2c2-dev libf2c2 libblas-dev libopenblas-base libopenblas-dev libblas3 libatlas-base-dev liblapack-dev liblapack3
+  sudo apt -y install g++ gfortran
+
+  f2c libf2c2-dev libf2c2 libblas-dev libopenblas-base libopenblas-dev libblas3 libatlas-base-dev liblapack-dev liblapack3
   ```
+
+  *This list is shorter than the original list as I have removed the installation of the package that will be installed regardless by installing the `&#42;-dev` package*
+
+1. Go to the directory where you want to use as the root of this installation. For example, it's `$HOME/psopt_root` for me. From this point onward, this directory will be referred to as `/path/to/instlroot`
 
 1. Clone or download and unzip `PSOPT`
 
@@ -41,6 +47,6 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
   git clone https://github.com/PSOPT/psopt.git
   ```
 
-2. `cd psopt`
+1. `cd psopt`
 
-3.
+1.
