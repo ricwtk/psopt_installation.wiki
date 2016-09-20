@@ -10,7 +10,7 @@ The PSOPT library source codes are obtained from https://github.com/PSOPT/psopt 
 
 ## Motivation
 
-The installation instructions are based on the installation script provided in the [PSOPT](https://github.com/PSOPT/psopt) repository. The aim of this instruction set is to contain the installed dependencies under the same directory.
+The installation instructions are based on the installation script provided in the [PSOPT](https://github.com/PSOPT/psopt) repository. The aim of this instruction set is to install all dependencies to user-wide directories and minimise the residual files. 
 
 ***
 
@@ -52,21 +52,12 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
   1. Configure `Ipopt` (Noted that the current working directory is `/path/to/instlroot/Ipopt-3.12.6`)
     ``` bash
-    ./configure --enable-static coin_skip_warn_cxxflags=yes --prefix=/path/to/instlroot/Ipopt
+    ./configure --enable-static coin_skip_warn_cxxflags=yes --prefix=/usr/local
     ```
 
   1. Install
     ``` bash
-    make && make install
-    ```
-
-  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
-    ``` bash
-    mv /path/to/instlroot/Ipopt/lib/pkgconfig /path/to/instlroot/Ipopt/pkgconfig &&
-    sudo ln -s /path/to/instlroot/Ipopt/lib/* /usr/lib/ &&
-    mv /path/to/instlroot/Ipopt/pkgconfig /path/to/instlroot/Ipopt/lib/pkgconfig &&
-    sudo ln -s /path/to/instlroot/Ipopt/lib/pkgconfig/* /usr/lib/pkgconfig/ &&
-    sudo ln -s /path/to/instlroot/Ipopt/include/* /usr/include/
+    sudo make && sudo make install
     ```
 
   1. Change working directory back to `/path/to/instlroot`
@@ -86,18 +77,12 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
   1. Configure `ColPack`
     ``` bash
     cd ColPack-1.0.9 &&
-    ./configure --prefix=/path/to/instlroot/ColPack
+    ./configure --prefix=/usr/local
     ```
 
   1. Install
     ``` bash
-    make && make install
-    ```
-
-  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
-    ``` bash
-    sudo ln -s /path/to/instlroot/ColPack/lib/* /usr/lib/ &&
-    sudo ln -s /path/to/instlroot/ColPack/include/* /usr/include/
+    sudo make && sudo make install
     ```
 
   1. Change working directory back to `/path/to/instlroot`
@@ -117,19 +102,12 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
   1. Configure `ADOL-C`
     ``` bash
     cd ADOL-C-2.6.2 &&
-    ./configure --enable-sparse --prefix=/path/to/instlroot/adolc
+    ./configure --enable-sparse --prefix=/usr/local
     ```
 
   1. Install
     ``` bash
-    make && make install
-    ```
-
-  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
-    ``` bash
-    sudo ln -s /path/to/instlroot/adolc/lib64/*.a /usr/lib/ &&
-    sudo ln -s /path/to/instlroot/adolc/lib64/pkgconfig/* /usr/lib/pkgconfig/ &&
-    sudo ln -s /path/to/instlroot/adolc/include/* /usr/include/
+    sudo make && sudo make install
     ```
 
   1. Change working directory back to `/path/to/instlroot`
@@ -137,32 +115,24 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
     cd ../
     ```
 
-1. Install `PDFlib-Lite` ** untested **
+1. Install `PDFlib-Lite`
 
   1. Download, extract and remove `PDFlib-Lite-7.0.5p3.tar.gz` (latest at writing of this wiki)
     ``` bash
-    wget http://www.pdflib.com/binaries/PDFlib/705/PDFlib-Lite-7.0.5p3.tar.gz
-    tar xvf PDFlib-Lite-7.0.5p3.tar.gz
+    wget http://www.pdflib.com/binaries/PDFlib/705/PDFlib-Lite-7.0.5p3.tar.gz &&
+    tar xvf PDFlib-Lite-7.0.5p3.tar.gz &&
     rm PDFlib-Lite-7.0.5p3.tar.gz
     ```
 
   1. Configure `PDFlib-Lite`
     ``` bash
     cd PDFlib-Lite-7.0.5p3 &&
-    ./configure --prefix=/path/to/instlroot/PDFlib-Lite
+    ./configure --prefix=/usr/local
     ```
 
   1. Install
     ``` bash
-    make && make install
-    ```
-
-  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
-    ** Check folders **
-    ``` bash
-    sudo ln -s /path/to/instlroot/PDFlib-Lite/lib64/*.a /usr/lib/ &&
-    sudo ln -s /path/to/instlroot/PDFlib-Lite/lib64/pkgconfig/* /usr/lib/pkgconfig/ &&
-    sudo ln -s /path/to/instlroot/PDFlib-Lite/include/* /usr/include/
+    sudo make && sudo make install
     ```
 
   1. Change working directory back to `/path/to/instlroot`
@@ -174,9 +144,9 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
   1. Download, extract and remove `gnuplot.tar.gz` (not latest but due to compatibility with `PSOPT` codes)
     ``` bash
-    wget http://sourceforge.net/projects/gnuplot/files/gnuplot/4.2.2/gnuplot-4.2.2.tar.gz/download
-    mv download gnuplot.tar.gz
-    tar xvf gnuplot.tar.gz
+    wget http://sourceforge.net/projects/gnuplot/files/gnuplot/4.2.2/gnuplot-4.2.2.tar.gz/download &&
+    mv download gnuplot.tar.gz &&
+    tar xvf gnuplot.tar.gz &&
     rm gnuplot.tar.gz
     ```
 
@@ -188,20 +158,12 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
   1. Configure `gnuplot-4.2.2`
     ``` bash
     cd gnuplot-4.2.2
-    ./configure -with-readline=gnu -without-tutorial --prefix=/path/to/instlroot/gnuplot
+    ./configure -with-readline=gnu -without-tutorial --prefix=/usr/local
     ```
 
   1. Install
     ``` bash
-    make && make install
-    ```
-
-  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
-    ** Check folders **
-    ``` bash
-    sudo ln -s /path/to/instlroot/gnuplot/lib/*.a /usr/lib/ &&
-    sudo ln -s /path/to/instlroot/gnuplot/lib/pkgconfig/* /usr/lib/pkgconfig/ &&
-    sudo ln -s /path/to/instlroot/gnuplot/include/* /usr/include/
+    sudo make && sudo make install
     ```
 
   1. Change working directory back to `/path/to/instlroot`
