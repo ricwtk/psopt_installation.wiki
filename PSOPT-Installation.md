@@ -12,5 +12,11 @@ The PSOPT library source codes are obtained from https://github.com/PSOPT/psopt 
 
 The installation instructions are based on the installation script provided in the [PSOPT](https://github.com/PSOPT/psopt) repository. The aim of this instruction set is to contain the installed dependencies under the same directory.
 
+***
+
+## [Xubuntu](https://xubuntu.org/)
+
+Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorservice.org/sites/cdimage.ubuntu.com/cdimage/xubuntu/releases/16.04/release/xubuntu-16.04.1-desktop-amd64.iso)
+
 
 
