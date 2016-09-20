@@ -18,5 +18,18 @@ The installation instructions are based on the installation script provided in t
 
 Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorservice.org/sites/cdimage.ubuntu.com/cdimage/xubuntu/releases/16.04/release/xubuntu-16.04.1-desktop-amd64.iso)
 
+***
+
+## Instructions
+
+1. Clone or download `PSOPT.zip`
+
+```
+wget https://github.com/PSOPT/psopt/archive/master.zip
+```
+or
+```
+git clone https://github.com/PSOPT/psopt.git
+```
 
 
