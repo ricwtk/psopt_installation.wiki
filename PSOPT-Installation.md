@@ -22,14 +22,25 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
 ## Instructions
 
-1. Clone or download `PSOPT.zip`
+1. Install dependencies
 
-```
-wget https://github.com/PSOPT/psopt/archive/master.zip
-```
-or
-```
-git clone https://github.com/PSOPT/psopt.git
-```
+  ``` bash
+  sudo apt-get -y install g++ gfortran f2c libf2c2-dev libf2c2 libblas-dev libopenblas-base libopenblas-dev libblas3 libatlas-base-dev liblapack-dev liblapack3
+  ```
 
+1. Clone or download and unzip `PSOPT`
 
+  ``` bash
+  wget https://github.com/PSOPT/psopt/archive/master.zip
+  unzip master.zip psopt
+  mv psopt-master psopt
+  rm master.zip
+  ```
+  or
+  ``` bash
+  git clone https://github.com/PSOPT/psopt.git
+  ```
+
+2. `cd psopt`
+
+3.
