@@ -25,28 +25,133 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 1. Install dependencies
 
   ``` bash
-  sudo apt -y install g++ gfortran
-
-  f2c libf2c2-dev libf2c2 libblas-dev libopenblas-base libopenblas-dev libblas3 libatlas-base-dev liblapack-dev liblapack3
+  sudo apt -y install g++ gfortran f2c libf2c2-dev libblas-dev libopenblas-dev libatlas-base-dev liblapack-dev
   ```
 
-  *This list is shorter than the original list as I have removed the installation of the package that will be installed regardless by installing the `&#42;-dev` package*
+  *This list is shorter than the original list as I have removed the installation of the package that will be installed regardless by installing the &#42;-dev package*
 
-1. Go to the directory where you want to use as the root of this installation. For example, it's `$HOME/psopt_root` for me. From this point onward, this directory will be referred to as `/path/to/instlroot`
+1. `cd` into the directory where you want to use as the root of this installation. For example, it's `$HOME/psopt_root` for me. From this point onward, this directory will be denoted as `/path/to/instlroot`
 
-1. Clone or download and unzip `PSOPT`
+1. Install `Ipopt`
 
-  ``` bash
-  wget https://github.com/PSOPT/psopt/archive/master.zip
-  unzip master.zip psopt
-  mv psopt-master psopt
-  rm master.zip
-  ```
-  or
-  ``` bash
-  git clone https://github.com/PSOPT/psopt.git
-  ```
+  1. Download, extract and remove `Ipopt-3.12.6.tgz` (latest at writing of this wiki)
+    ``` bash
+    wget http://www.coin-or.org/download/source/Ipopt/Ipopt-3.12.6.tgz &&
+    tar xvf Ipopt-3.12.6.tgz &&
+    rm Ipopt-3.12.6.tgz
+    ```
 
-1. `cd psopt`
+  1. Download third party libraries
+    ``` bash
+    cd Ipopt-3.12.6/ThirdParty/Metis &&
+    ./get.Metis &&
+    cd ../Mumps &&
+    ./get.Mumps &&
+    cd ../../
+    ```
+
+  1. Configure `Ipopt` (Noted that the current working directory is `/path/to/instlroot/Ipopt-3.12.6`)
+    ``` bash
+    ./configure --enable-static coin_skip_warn_cxxflags=yes --prefix=/path/to/instlroot/Ipopt
+    ```
+
+  1. Install
+    ``` bash
+    make && make install
+    ```
+
+  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
+    ``` bash
+    mv /path/to/instlroot/Ipopt/lib/pkgconfig /path/to/instlroot/Ipopt/pkgconfig &&
+    sudo ln -s /path/to/instlroot/Ipopt/lib/* /usr/lib/ &&
+    mv /path/to/instlroot/Ipopt/pkgconfig /path/to/instlroot/Ipopt/lib/pkgconfig &&
+    sudo ln -s /path/to/instlroot/Ipopt/lib/pkgconfig/* /usr/lib/pkgconfig/ &&
+    sudo ln -s /path/to/instlroot/Ipopt/include/* /usr/include/
+    ```
+
+  1. Change working directory back to `/path/to/instlroot`
+    ``` bash
+    cd ../
+    ```
+
+1. Install `ColPack`
+
+  1. Download, extract and remove `ColPack-1.0.9.tar.gz`
+    ``` bash
+    wget http://cscapes.cs.purdue.edu/download/ColPack/ColPack-1.0.9.tar.gz &&
+    tar xvf ColPack-1.0.9.tar.gz &&
+    rm ColPack-1.0.9.tar.gz
+    ```
+
+  1. Configure `ColPack`
+    ``` bash
+    cd ColPack-1.0.9 &&
+    ./configure --prefix=/path/to/instlroot/ColPack
+    ```
+
+  1. Install
+    ``` bash
+    make && make install
+    ```
+
+  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
+    ``` bash
+    sudo ln -s /path/to/instlroot/ColPack/lib/* /usr/lib/ &&
+    sudo ln -s /path/to/instlroot/ColPack/include/* /usr/include/
+    ```
+
+  1. Change working directory back to `/path/to/instlroot`
+    ``` bash
+    cd ../
+    ```
+
+1. Install `ADOL-C`
+
+  1. Download, extract and remove `ADOL-C-2.6.2.tgz` (latest at writing of this wiki)
+    ``` bash
+    wget http://www.coin-or.org/download/source/ADOL-C/ADOL-C-2.6.2.tgz &&
+    tar xvf ADOL-C-2.6.2.tgz &&
+    rm ADOL-C-2.6.2.tgz
+    ```
+
+  1. Configure `ADOL-C`
+    ``` bash
+    cd ADOL-C-2.6.2.tgz &&
+    ./configure --enable-sparse --prefix=/path/to/instlroot/adolc
+    ```
+
+  1. Install
+    ``` bash
+    make && make install
+    ```
+
+  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
+    ``` bash
+    sudo ln -s /path/to/instlroot/adolc/lib64/*.a /usr/lib/ &&
+    sudo ln -s /path/to/instlroot/adolc/lib64/pkgconfig/* /usr/lib/pkgconfig/ &&
+    sudo ln -s /path/to/instlroot/adolc/include/* /usr/include/
+    ```
+
+  1. Change working directory back to `/path/to/instlroot`
+    ``` bash
+    cd ../
+    ```
+
+1. Install `PSOPT`
+
+  1. Clone or download and unzip `PSOPT`
+
+    ``` bash
+    wget https://github.com/PSOPT/psopt/archive/master.zip
+    unzip master.zip psopt
+    mv psopt-master psopt
+    rm master.zip
+    ```
+    or
+    ``` bash
+    git clone https://github.com/PSOPT/psopt.git
+    ```
+
+  1. `cd psopt`
 
 1.
