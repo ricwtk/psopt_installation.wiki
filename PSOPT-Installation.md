@@ -192,13 +192,16 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
   1. Install
     ``` bash
-    cd SuiteSparse/CXSparse &&
-    sudo make install INSTALL=/usr/local
+    cd SuiteSparse &&
+    make &&
+    cp CXSparse/Lib/libcxsparse.a ../lib/lib/ &&
+    cp CXSparse/Include/* ../lib/include/
+    cp SuiteSparse_config/*.h ../lib/include/
     ```
 
   1. Change working directory back to `/path/to/instlroot` and remove the directory
     ``` bash
-    cd ../../ &&
+    cd ../ &&
     rm -rf SuiteSparse
     ```
 
@@ -216,38 +219,15 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
     git clone https://github.com/nwh/lusol.git
     ```
 
-  1. Download and unzip `lusol` (for compatibility)
-    ``` bash
-    wget http://www.stanford.edu/group/SOL/software/lusol/lusol.zip
-    unzip lusol.zip &&
-    rm lusol.zip
-    ```
-
-  1. Clone or download and unzip `PSOPT`
-    ``` bash
-    wget https://github.com/PSOPT/psopt/archive/master.zip &&
-    unzip master.zip &&
-    mv psopt-master psopt &&
-    rm master.zip
-    ```
-    or
-    ``` bash
-    git clone https://github.com/PSOPT/psopt.git
-    ```
-
-  1. Copy `Makefile.lusol` to `lusol` directory
-    ``` bash
-    cp psopt/Makefile.lusol lusol/csrc/Makefile
-    ```
-
   1. Install
     ``` bash
-    cd lusol/csrc && make all
+    cd lusol && make all
     ```
 
-  1. Copy library to system library path
+  1. Package the library and move to library directory
     ``` bash
-    cd ../ && sudo cp *.a /usr/local/lib/
+    ar cr liblusol.a ./src/*.o &&  cp liblusol.a ../lib/lib/
+    cp src/*.h ../lib/include
     ```
 
   1. Change working directory back to `/path/to/instlroot` and remove the directory
@@ -276,20 +256,6 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
   1. Change working directory to `psopt`
     ``` bash
     cd psopt
-    ```
-
-  1. Download and extract `SuiteSparse`
-    ``` bash
-    wget http://faculty.cse.tamu.edu/davis/SuiteSparse/SuiteSparse-4.4.3.tar.gz &&
-    tar xvf SuiteSparse-4.4.3.tar.gz &&
-    rm SuiteSparse-4.4.3.tar.gz
-    ```
-
-  1. Download and extract `lusol`
-    ``` bash
-    wget http://www.stanford.edu/group/SOL/software/lusol/lusol.zip &&
-    unzip lusol.zip &&
-    rm lusol.zip
     ```
 
   1. Edit `Makefile` to set installation directory
