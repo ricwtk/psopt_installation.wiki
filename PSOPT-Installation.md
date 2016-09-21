@@ -63,7 +63,7 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
   1. Change working directory back to `/path/to/instlroot` and remove the directory
     ``` bash
     cd ../ &&
-    rm -r Ipopt-3.12.6
+    rm -rf Ipopt-3.12.6
     ```
 
 1. Install `ColPack`
@@ -89,7 +89,7 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
   1. Change working directory back to `/path/to/instlroot` and remove the directory
     ``` bash
     cd ../ &&
-    rm -r ColPack-1.0.9
+    rm -rf ColPack-1.0.9
     ```
 
 1. Install `ADOL-C`
@@ -115,7 +115,7 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
   1. Change working directory back to `/path/to/instlroot` and remove the directory
     ``` bash
     cd ../ &&
-    rm -r ADOL-C-2.6.2
+    rm -rf ADOL-C-2.6.2
     ```
 
 1. Install `PDFlib-Lite`
@@ -141,10 +141,10 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
   1. Change working directory back to `/path/to/instlroot` and remove the directory
     ``` bash
     cd ../ &&
-    rm -r PDFlib-Lite-7.0.5p3
+    rm -rf PDFlib-Lite-7.0.5p3
     ```
 
-1. Install `gnuplot` ** not tested **
+1. Install `gnuplot`
 
   1. Download, extract and remove `gnuplot.tar.gz` (not latest but due to compatibility with `PSOPT` codes)
     ``` bash
@@ -167,15 +167,16 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
   1. Install
     ``` bash
-    sudo make && sudo make install
+    make && sudo make install
     ```
 
-  1. Change working directory back to `/path/to/instlroot`
+  1. Change working directory back to `/path/to/instlroot` and remove the directory
     ``` bash
-    cd ../
+    cd ../ &&
+    rm -rf gnuplot-4.2.2
     ```
 
-1. Install `SuiteSparse`
+<!--- 1. Install `SuiteSparse CXSparse` library
 
   1. Download and extract `SuiteSparse-4.5.3` (latest at writing of this wiki)
     ``` bash
@@ -186,53 +187,65 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
   1. Install
     ``` bash
-    cd SuiteSparse-4.5.3
-    make && make all
+    cd SuiteSparse/CXSparse &&
+    sudo make install INSTALL=/usr/local
     ```
 
-  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
-
-  1. Change working directory back to `/path/to/instlroot`
+  1. Change working directory back to `/path/to/instlroot` and remove the directory
     ``` bash
-    cd ../
+    cd ../../ &&
+    rm -rf SuiteSparse
     ```
 
 1. Install `lusol`
 
-  1. Clone or download and unzip `lusol` (latest at writing of this wiki)
+  1. Download and unzip `lusol` (for compatibility)
     ``` bash
-    wget https://github.com/nwh/lusol/archive/master.zip &&
+    wget http://www.stanford.edu/group/SOL/software/lusol/lusol.zip
+    unzip lusol.zip &&
+    rm lusol.zip
+    ```
+
+  1. Clone or download and unzip `PSOPT`
+    ``` bash
+    wget https://github.com/PSOPT/psopt/archive/master.zip &&
     unzip master.zip &&
-    mv lusol-master lusol &&
+    mv psopt-master psopt &&
     rm master.zip
     ```
     or
     ``` bash
-    git clone https://github.com/nwh/lusol
+    git clone https://github.com/PSOPT/psopt.git
+    ```
+
+  1. Copy `Makefile.lusol` to `lusol` directory
+    ``` bash
+    cp psopt/Makefile.lusol lusol/csrc/Makefile
     ```
 
   1. Install
     ``` bash
-    cd lusol
-    make && make all
+    cd lusol/csrc && make all
     ```
 
-  1. Link to system library (Noted that the target has to be in absolute path or broken links are created)
-
-  1. Change working directory back to `/path/to/instlroot`
+  1. Copy library to system library path
     ``` bash
-    cd ../
+    cd ../ && sudo cp *.a /usr/local/lib/
     ```
+
+  1. Change working directory back to `/path/to/instlroot` and remove the directory
+    ``` bash
+    cd ../ && rm -rf lusol
+    ```  -->
 
 1. Update shared library cache ** not tested **
   ``` bash
   sudo ldconfig
   ```
 
+
 1. Install `PSOPT`
-
   1. Clone or download and unzip `PSOPT`
-
     ``` bash
     wget https://github.com/PSOPT/psopt/archive/master.zip &&
     unzip master.zip &&
@@ -249,6 +262,20 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
     cd psopt
     ```
 
+  1. Download and extract `SuiteSparse`
+    ``` bash
+    wget http://faculty.cse.tamu.edu/davis/SuiteSparse/SuiteSparse-4.4.3.tar.gz &&
+    tar xvf SuiteSparse-4.4.3.tar.gz &&
+    rm SuiteSparse-4.4.3.tar.gz
+    ```
+
+  1. Download and extract `lusol`
+    ``` bash
+    wget http://www.stanford.edu/group/SOL/software/lusol/lusol.zip &&
+    unzip lusol.zip &&
+    rm lusol.zip
+    ```
+
   1. Edit `Makefile` to set installation directory
 
     1. `psopt/Makefile`
@@ -257,6 +284,19 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
         delete line `9` to `14`
 
+    1. `psopt/dmatrix/lib/Makefile`
+
+        delete line `17` to `21`
+
+    1. `psopt/PSOPT/lib/Makefile`
+      
+        line `6`: `USERHOME = /path/to/instlroot`
+
+    1. `psopt/PSOPT/examples/Makefile_linux.inc`
+
+        line `4`: `USERHOME = /path/to/instlroot`
+
+        delete line `14` to `18`
 
   1. Install
     ``` bash
