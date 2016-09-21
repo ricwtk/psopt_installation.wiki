@@ -57,12 +57,13 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
   1. Install
     ``` bash
-    sudo make && sudo make install
+    make && sudo make install
     ```
 
-  1. Change working directory back to `/path/to/instlroot`
+  1. Change working directory back to `/path/to/instlroot` and remove the directory
     ``` bash
-    cd ../
+    cd ../ &&
+    rm -r Ipopt-3.12.6
     ```
 
 1. Install `ColPack`
@@ -82,12 +83,13 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
   1. Install
     ``` bash
-    sudo make && sudo make install
+    make && sudo make install
     ```
 
-  1. Change working directory back to `/path/to/instlroot`
+  1. Change working directory back to `/path/to/instlroot` and remove the directory
     ``` bash
-    cd ../
+    cd ../ &&
+    rm -r ColPack-1.0.9
     ```
 
 1. Install `ADOL-C`
@@ -107,12 +109,13 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
   1. Install
     ``` bash
-    sudo make && sudo make install
+    make && sudo make install
     ```
 
-  1. Change working directory back to `/path/to/instlroot`
+  1. Change working directory back to `/path/to/instlroot` and remove the directory
     ``` bash
-    cd ../
+    cd ../ &&
+    rm -r ADOL-C-2.6.2
     ```
 
 1. Install `PDFlib-Lite`
@@ -132,12 +135,13 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
   1. Install
     ``` bash
-    sudo make && sudo make install
+    make && sudo make install
     ```
 
-  1. Change working directory back to `/path/to/instlroot`
+  1. Change working directory back to `/path/to/instlroot` and remove the directory
     ``` bash
-    cd ../
+    cd ../ &&
+    rm -r PDFlib-Lite-7.0.5p3
     ```
 
 1. Install `gnuplot` ** not tested **
@@ -232,7 +236,7 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
     ``` bash
     wget https://github.com/PSOPT/psopt/archive/master.zip &&
     unzip master.zip &&
-    mv psopt-master psopt
+    mv psopt-master psopt &&
     rm master.zip
     ```
     or
