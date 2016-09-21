@@ -204,6 +204,18 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
 1. Install `lusol`
 
+  1. Clone or download and unzip `lusol` (latest at the writing of wiki)
+    ``` bash
+    wget https://github.com/nwh/lusol/archive/master.zip &&
+    unzip master.zip &&
+    mv lusol-master lusol &&
+    rm master.zip
+    ```
+    or
+    ``` bash
+    git clone https://github.com/nwh/lusol.git
+    ```
+
   1. Download and unzip `lusol` (for compatibility)
     ``` bash
     wget http://www.stanford.edu/group/SOL/software/lusol/lusol.zip
