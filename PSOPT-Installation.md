@@ -62,7 +62,7 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
   1. Copy additional header files to `/path/to/instlroot/lib`
     ``` bash
-    cp Ipopt/src/* ../lib/
+    cp Ipopt/src/* ../lib/include/
     ```
 
   1. Change working directory back to `/path/to/instlroot` and remove the directory
