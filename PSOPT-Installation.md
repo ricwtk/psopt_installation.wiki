@@ -207,27 +207,40 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
 
 1. Install `lusol`
 
-  1. Clone or download and unzip `lusol` (latest at the writing of wiki)
+  1. Download and unzip `lusol` (not latest but for compatibility)
     ``` bash
-    wget https://github.com/nwh/lusol/archive/master.zip &&
+    wget http://www.stanford.edu/group/SOL/software/lusol/lusol.zip &&
+    unzip lusol.zip &&
+    rm lusol.zip
+    ```
+
+  1. Clone or download and unzip `PSOPT`
+    ``` bash
+    wget https://github.com/PSOPT/psopt/archive/master.zip &&
     unzip master.zip &&
-    mv lusol-master lusol &&
+    mv psopt-master psopt &&
     rm master.zip
     ```
     or
     ``` bash
-    git clone https://github.com/nwh/lusol.git
+    git clone https://github.com/PSOPT/psopt.git
+    ```
+
+  1. Copy `Makefile` for `lusol`
+    ``` bash
+    cp psopt/Makefile.lusol lusol/csrc/Makefile
     ```
 
   1. Install
     ``` bash
-    cd lusol && make all
+    cd lusol/csrc && make
     ```
 
-  1. Package the library and move to library directory
+  1. Move to library directory
     ``` bash
-    ar cr liblusol.a ./src/*.o &&  cp liblusol.a ../lib/lib/
-    cp src/*.h ../lib/include
+    cd ../ && 
+    cp liblusol.a ../lib/lib/ &&
+    cp csrc/*.h ../lib/include
     ```
 
   1. Change working directory back to `/path/to/instlroot` and remove the directory
@@ -241,17 +254,6 @@ Xubuntu 16.04.1 amd64 ISO file can be downloaded from [here](http://www.mirrorse
   ```
 
 1. Install `PSOPT`
-  1. Clone or download and unzip `PSOPT`
-    ``` bash
-    wget https://github.com/PSOPT/psopt/archive/master.zip &&
-    unzip master.zip &&
-    mv psopt-master psopt &&
-    rm master.zip
-    ```
-    or
-    ``` bash
-    git clone https://github.com/PSOPT/psopt.git
-    ```
 
   1. Change working directory to `psopt`
     ``` bash
